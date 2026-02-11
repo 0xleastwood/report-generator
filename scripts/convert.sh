@@ -7,7 +7,7 @@
 # Skipping --from gfm here
 pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/lead_auditors.md -o ./working/lead_auditors.tex
 pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/assisting_auditors.md -o ./working/assisting_auditors.tex
-pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/about_cyfrin.md -o ./working/about_cyfrin.tex
+pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/about_researchers.md -o ./working/about_researchers.tex
 pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/disclaimer.md -o ./working/disclaimer.tex
 pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/protocol_summary.md -o ./working/protocol_summary.tex
 pandoc --filter ./scripts/pandoc-minted.py --filter ./scripts/pandoc-image.py --from gfm ./source/audit_scope.md -o ./working/audit_scope.tex
@@ -32,3 +32,6 @@ sed -i '' 's/\\subsection/\\Needspace{8cm}\\subsection/g' ./working/report.tex
 
 # Allow long code listings to break pages
 python3 ./scripts/code_listings.py
+
+# Fix table formatting in protocol_summary.tex for proper column widths and text wrapping
+python3 ./scripts/fix_tables.py

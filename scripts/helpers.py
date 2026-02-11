@@ -243,7 +243,7 @@ def get_issues(repository, github, filter_options=None):
         summary_tex_content = summary_file.read()
         
     summary_findings_table = ""
-    mitigation_table = f"Name,Status,{get_summary_information()['team_name']},Cyfrin\n"
+    mitigation_table = f"Name,Status,{get_summary_information()['team_name']},Auditors\n"
     for label in SEVERITY_LABELS:
         # Do nothing if there are no issues with this label
         if get_issue_count(issue_dict, label) == 0:
@@ -258,7 +258,7 @@ def get_issues(repository, github, filter_options=None):
         for counter, (issue_title, status_label) in enumerate(summary_of_findings[label], start=1):
             linted_title = replace_ampersand_in_findings_headings(issue_title)
             latex_hypertarget = markdown_heading_to_latex_hypertarget("### " + linted_title)
-            prefixed_title = f"\hyperlink{{{latex_hypertarget}}}{{[{prefix}{str(counter).zfill(fill)}] {format_inline_code(linted_title)}}}"
+            prefixed_title = f"\hyperlink{{{latex_hypertarget}}}{{\\textbf{{[{prefix}{str(counter).zfill(fill)}]}} {format_inline_code(linted_title)}}}"
             status_label = status_label.replace("Report Status: ", "")
             summary_findings_table += f"{prefixed_title} & {status_label} \\\\\n\hline"
             mitigation_table += f"\"{linted_title}\",{status_label},,\n"

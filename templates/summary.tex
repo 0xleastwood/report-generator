@@ -16,17 +16,10 @@
 \section{Executive Summary}\label{executive-summary}}
 
 % FIXME -> PLACEHOLDERS are replace for the information in "./source/summary-information.conf"
-Over the course of __PLACEHOLDER__REVIEW_LENGTH days, the Cyfrin team conducted an audit on the
-\href{__PLACEHOLDER__REPO_LINK}{__PLACEHOLDER__PROJECT_NAME}
-smart contracts provided by
-\href{__PLACEHOLDER__TEAM_WEBSITE}{__PLACEHOLDER__TEAM_NAME}.
-In this period, a total of __PLACEHOLDER__ISSUE_TOTAL_COUNT issues were found.
+Over the course of \textbf{__PLACEHOLDER__REVIEW_LENGTH} days, the contracted security researcher team conducted an audit on Zora's 
+\href{https://github.com/ourzora/zora-protocol-private/tree/bb94168436089bfb9a22d844b38bcad5c499dbc7/packages/limit-orders}{limit-orders} package. In this period, a total of \textbf{__PLACEHOLDER__ISSUE_TOTAL_COUNT} issues were found.
 
-% insert new line
-\bigbreak
 \input{executive_summary.tex}
-
-\vspace{1cm}
 
 % Temporarily adjust the float placement parameters
 \renewcommand{\floatpagefraction}{.8}%
@@ -119,6 +112,35 @@ In this period, a total of __PLACEHOLDER__ISSUE_TOTAL_COUNT issues were found.
 \begin{longtable}{|p{12cm}|p{3cm}|}
   \caption*{\textbf{Summary of Findings}}
   % __PLACEHOLDER__SUMMARY_OF_FINDINGS_START
-    __PLACEHOLDER__SUMMARY_OF_FINDINGS
-  % __PLACEHOLDER__SUMMARY_OF_FINDINGS_END
+\hline\hyperlink{}{\textbf{[H-1]} Unhandled dual-positive deltas can revert \texttt{fill}/\texttt{withdraw} and lock user liquidity} & Resolved \\
+\hline\hyperlink{}{\textbf{[H-2]} Order fulfilment DoS on native ETH payouts} & Resolved \\
+\hline\hyperlink{}{\textbf{[H-3]} Swap to payout currency alters the pool tick and may block automatic order fulfilment} & Resolved \\
+\hline\hyperlink{}{\textbf{[H-4]} Order fulfilment assumes output currency is included in payout swap path} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-1]} ETH settlement unsupported in \texttt{settleDeltas}} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-2]} Permissionless \texttt{fill} enables premature fills and order griefing} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-3]} Authority-gated admin functions are uncallable with \texttt{SimpleAccessManager}} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-4]} Fixed \texttt{MIN\_LIMIT\_ORDER\_SIZE} makes many tokens unusable} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-5]} Unsynced ETH settlement can result in DoS} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-6]} Payout path swaps can be sandwiched} & Acknowledged \\
+\hline\hyperlink{}{\textbf{[M-7]} \texttt{SwapWithLimitOrders} autofill provides the incorrect currency to fill for} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-8]} Record creation inserts order into incorrect tick queue} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-9]} Order fulfilment uses wrong currency when resolving payout path} & Resolved \\
+\hline\hyperlink{}{\textbf{[M-10]} Automatic limit order fulfilment may attempt to process orders in the wrong direction} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-1]} Inconsistent \texttt{orderId} derivation} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-2]} Orders can be withdrawn after being swapped through} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-3]} Router unexpectedly ignores fills if no limit orders are created} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-4]} Swapping through remaining liquidity in the router leads to unexpected revert} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-5]} Swaps with automatic limit order placement revert when ticks are unordered in \texttt{\_fillOrders}} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-6]} Missing \texttt{ZoraV4CoinHook} DoS protection when unable to fulfil limit order execution} & Resolved \\
+\hline\hyperlink{}{\textbf{[L-7]} Tick misalignment in \texttt{minAway} calculation causes order creation to revert} & Resolved \\
+\hline\hyperlink{}{\textbf{[I-1]} Limit order sizing uses \texttt{remaining} instead of \texttt{totalSize}, causing unintended allocation} & Acknowledged \\
+\hline\hyperlink{}{\textbf{[I-2]} Unused internal function} & Resolved \\
+\hline\hyperlink{}{\textbf{[I-3]} CEI violation} & Resolved \\
+\hline\hyperlink{}{\textbf{[I-4]} Misleading \texttt{liqDelta} return value} & Resolved \\
+\hline\hyperlink{}{\textbf{[I-5]} Positive account deltas are unnecessarily taken on order creation} & Acknowledged \\
+\hline\hyperlink{}{\textbf{[G-1]} Redundant \texttt{\_settleNegativeDeltas} usage} & Resolved \\
+\hline\hyperlink{}{\textbf{[G-2]} Duplicated validation logic} & Resolved \\
+\hline\hyperlink{}{\textbf{[G-3]} Unused \texttt{Permit2Payments} inheritance} & Resolved \\
+\hline
+% __PLACEHOLDER__SUMMARY_OF_FINDINGS_END
 \end{longtable}

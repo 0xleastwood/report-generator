@@ -1,0 +1,1 @@
+[0xleastwood](https://x.com/0xleastwood) and [Kaden](https://x.com/0xKaden) are independent security researchers specializing in Web3 and smart contract security. Contracted directly by the Zora team for this engagement, they bring extensive experience identifying vulnerabilities and strengthening the security posture of decentralized protocols.
